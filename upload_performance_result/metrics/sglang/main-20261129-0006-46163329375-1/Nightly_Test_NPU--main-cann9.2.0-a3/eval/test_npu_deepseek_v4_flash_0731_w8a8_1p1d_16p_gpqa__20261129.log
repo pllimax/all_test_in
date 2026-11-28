@@ -1,0 +1,105 @@
+2026-11-29 02:10:14 - evalscope - INFO: Running with native backend
+2026-11-29 02:10:15 - evalscope - INFO: Dump task config to /root/.cache/tests/output/main-20261129-0006-46163329375-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa/20261129_021014/configs/task_config.yaml
+2026-11-29 02:10:15 - evalscope - INFO: {
+    "model_id": "DeepSeek-V4-Flash-0731-w8a8",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "gpqa_diamond"
+    ],
+    "dataset_args": {},
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 100000,
+    "eval_batch_size": 128,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/root/.cache/tests/output/main-20261129-0006-46163329375-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa/20261129_021014",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://172.22.3.227:6677/v1/chat/completions",
+    "api_key": "**********",
+    "timeout": 60000.0,
+    "stream": true,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.15.1",
+    "model": "DeepSeek-V4-Flash-0731-w8a8",
+    "generation_config": {
+        "timeout": 60000.0,
+        "batch_size": 128,
+        "stream": true,
+        "max_tokens": 125000,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "n": 1,
+        "extra_body": {
+            "chat_template_kwargs": {
+                "thinking": true,
+                "reasoning_effort": "high"
+            }
+        }
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}
+2026-11-29 02:10:15 - evalscope - INFO: Start loading benchmark dataset: gpqa_diamond
+2026-11-29 02:10:15 - evalscope - WARNING: gpqa_diamond: 198 samples to evaluate (1 subset, --limit=100000 per subset). Remove `--limit` for a formal evaluation.
+2026-11-29 02:10:15 - evalscope - INFO: Subsets of gpqa_diamond: ['default']
+2026-11-29 02:10:15 - evalscope - INFO: Loading model for prediction...
+2026-11-29 02:10:15 - evalscope - INFO: Creating model DeepSeek-V4-Flash-0731-w8a8 with eval_type=openai_api base_url=http://172.22.3.227:6677/v1/chat/completions, config={'timeout': 60000.0, 'retries': 5, 'retry_interval': 10, 'batch_size': 128, 'stream': True, 'max_tokens': 125000, 'top_p': 1.0, 'temperature': 1.0, 'n': 1, 'anthropic_cache_strategy': 'evaluation', 'extra_body': {'chat_template_kwargs': {'thinking': True, 'reasoning_effort': 'high'}}}, model_args={}
+2026-11-29 02:10:15 - evalscope - INFO: Model loaded successfully.
+2026-11-29 02:11:15 - evalscope - INFO: Evaluating[gpqa_diamond]   5%| 10/198 [Elapsed: 01:00 < Remaining: 07:53,  2.52s/it]
+2026-11-29 02:12:15 - evalscope - INFO: Evaluating[gpqa_diamond]  20%| 39/198 [Elapsed: 02:00 < Remaining: 04:38,  1.75s/it]
+2026-11-29 02:13:15 - evalscope - INFO: Evaluating[gpqa_diamond]  29%| 58/198 [Elapsed: 03:00 < Remaining: 06:31,  2.79s/it]
+2026-11-29 02:14:16 - evalscope - INFO: Evaluating[gpqa_diamond]  38%| 76/198 [Elapsed: 04:01 < Remaining: 08:46,  4.32s/it]
+2026-11-29 02:15:17 - evalscope - INFO: Evaluating[gpqa_diamond]  47%| 93/198 [Elapsed: 05:02 < Remaining: 05:41,  3.26s/it]
+2026-11-29 02:16:17 - evalscope - INFO: Evaluating[gpqa_diamond]  53%| 104/198 [Elapsed: 06:02 < Remaining: 09:02,  5.77s/it]
+2026-11-29 02:17:17 - evalscope - INFO: Evaluating[gpqa_diamond]  55%| 108/198 [Elapsed: 07:02 < Remaining: 22:00, 14.67s/it]
+2026-11-29 02:18:17 - evalscope - INFO: Evaluating[gpqa_diamond]  57%| 113/198 [Elapsed: 08:02 < Remaining: 17:51, 12.61s/it]
+2026-11-29 02:19:17 - evalscope - INFO: Evaluating[gpqa_diamond]  61%| 121/198 [Elapsed: 09:02 < Remaining: 06:19,  4.93s/it]
+2026-11-29 02:20:17 - evalscope - INFO: Evaluating[gpqa_diamond]  64%| 126/198 [Elapsed: 10:02 < Remaining: 10:58,  9.14s/it]
+2026-11-29 02:21:17 - evalscope - INFO: Evaluating[gpqa_diamond]  64%| 127/198 [Elapsed: 11:02 < Remaining: 24:18, 20.54s/it]
+2026-11-29 02:22:17 - evalscope - INFO: Evaluating[gpqa_diamond]  66%| 130/198 [Elapsed: 12:02 < Remaining: 26:15, 23.16s/it]
+2026-11-29 02:23:17 - evalscope - INFO: Evaluating[gpqa_diamond]  67%| 133/198 [Elapsed: 13:02 < Remaining: 24:32, 22.65s/it]
+2026-11-29 02:24:18 - evalscope - INFO: Evaluating[gpqa_diamond]  69%| 136/198 [Elapsed: 14:03 < Remaining: 25:51, 25.02s/it]
+2026-11-29 02:25:18 - evalscope - INFO: Evaluating[gpqa_diamond]  71%| 141/198 [Elapsed: 15:03 < Remaining: 12:51, 13.54s/it]
+2026-11-29 02:26:18 - evalscope - INFO: Evaluating[gpqa_diamond]  74%| 146/198 [Elapsed: 16:03 < Remaining: 10:48, 12.46s/it]
+2026-11-29 02:27:18 - evalscope - INFO: Evaluating[gpqa_diamond]  76%| 151/198 [Elapsed: 17:03 < Remaining: 08:44, 11.17s/it]
+2026-11-29 02:28:18 - evalscope - INFO: Evaluating[gpqa_diamond]  78%| 154/198 [Elapsed: 18:03 < Remaining: 10:29, 14.30s/it]
+2026-11-29 02:29:18 - evalscope - INFO: Evaluating[gpqa_diamond]  79%| 156/198 [Elapsed: 19:03 < Remaining: 17:49, 25.47s/it]
+2026-11-29 02:30:18 - evalscope - INFO: Evaluating[gpqa_diamond]  80%| 158/198 [Elapsed: 20:03 < Remaining: 13:23, 20.08s/it]
+
+# [collect_metrics] 文件原始修改时间: 2026-11-29 02:30:23
