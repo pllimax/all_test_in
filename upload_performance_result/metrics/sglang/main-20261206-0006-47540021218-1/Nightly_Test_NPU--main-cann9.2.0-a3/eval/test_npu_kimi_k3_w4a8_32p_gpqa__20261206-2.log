@@ -1,0 +1,187 @@
+2026-12-06 08:29:53 - evalscope - INFO: Running with native backend
+2026-12-06 08:29:53 - evalscope - INFO: Dump task config to /root/.cache/tests/output/main-20261206-0006-47540021218-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_kimi_k3_w4a8_32p_gpqa/20261206_082953/configs/task_config.yaml
+2026-12-06 08:29:53 - evalscope - INFO: {
+    "model_id": "Kimi-K3-W4A8",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "gpqa_diamond"
+    ],
+    "dataset_args": {},
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 100000,
+    "eval_batch_size": 32,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/root/.cache/tests/output/main-20261206-0006-47540021218-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_kimi_k3_w4a8_32p_gpqa/20261206_082953",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://172.22.3.160:6677/v1/chat/completions",
+    "api_key": "**********",
+    "timeout": 10000.0,
+    "stream": true,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.15.1",
+    "model": "Kimi-K3-W4A8",
+    "generation_config": {
+        "timeout": 10000.0,
+        "batch_size": 32,
+        "stream": true,
+        "max_tokens": 131072,
+        "top_p": 0.95,
+        "temperature": 1.0,
+        "extra_body": {
+            "reasoning_effort": "max"
+        }
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}
+2026-12-06 08:29:53 - evalscope - INFO: Start loading benchmark dataset: gpqa_diamond
+2026-12-06 08:29:53 - evalscope - WARNING: gpqa_diamond: 198 samples to evaluate (1 subset, --limit=100000 per subset). Remove `--limit` for a formal evaluation.
+2026-12-06 08:29:53 - evalscope - INFO: Subsets of gpqa_diamond: ['default']
+2026-12-06 08:29:53 - evalscope - INFO: Loading model for prediction...
+2026-12-06 08:29:53 - evalscope - INFO: Creating model Kimi-K3-W4A8 with eval_type=openai_api base_url=http://172.22.3.160:6677/v1/chat/completions, config={'timeout': 10000.0, 'retries': 5, 'retry_interval': 10, 'batch_size': 32, 'stream': True, 'max_tokens': 131072, 'top_p': 0.95, 'temperature': 1.0, 'anthropic_cache_strategy': 'evaluation', 'extra_body': {'reasoning_effort': 'max'}}, model_args={}
+2026-12-06 08:29:54 - evalscope - INFO: Model loaded successfully.
+2026-12-06 08:30:53 - evalscope - INFO: Evaluating[gpqa_diamond]   1%| 2/198 [Elapsed: 01:00 < Remaining: 1:05:56, 20.19s/it]
+2026-12-06 08:31:53 - evalscope - INFO: Evaluating[gpqa_diamond]   5%| 10/198 [Elapsed: 02:00 < Remaining: 26:49,  8.56s/it]
+2026-12-06 08:32:54 - evalscope - INFO: Evaluating[gpqa_diamond]   9%| 17/198 [Elapsed: 03:00 < Remaining: 28:34,  9.47s/it]
+2026-12-06 08:33:54 - evalscope - INFO: Evaluating[gpqa_diamond]  13%| 25/198 [Elapsed: 04:00 < Remaining: 28:42,  9.96s/it]
+2026-12-06 08:34:54 - evalscope - INFO: Evaluating[gpqa_diamond]  15%| 29/198 [Elapsed: 05:00 < Remaining: 28:27, 10.10s/it]
+2026-12-06 08:35:54 - evalscope - INFO: Evaluating[gpqa_diamond]  19%| 37/198 [Elapsed: 06:00 < Remaining: 22:53,  8.53s/it]
+2026-12-06 08:36:54 - evalscope - INFO: Evaluating[gpqa_diamond]  23%| 45/198 [Elapsed: 07:00 < Remaining: 21:46,  8.54s/it]
+2026-12-06 08:37:54 - evalscope - INFO: Evaluating[gpqa_diamond]  26%| 51/198 [Elapsed: 08:00 < Remaining: 21:36,  8.82s/it]
+2026-12-06 08:38:54 - evalscope - INFO: Evaluating[gpqa_diamond]  28%| 55/198 [Elapsed: 09:00 < Remaining: 22:37,  9.49s/it]
+2026-12-06 08:39:54 - evalscope - INFO: Evaluating[gpqa_diamond]  30%| 60/198 [Elapsed: 10:00 < Remaining: 27:20, 11.89s/it]
+2026-12-06 08:40:54 - evalscope - INFO: Evaluating[gpqa_diamond]  33%| 65/198 [Elapsed: 11:01 < Remaining: 30:53, 13.94s/it]
+2026-12-06 08:41:54 - evalscope - INFO: Evaluating[gpqa_diamond]  34%| 67/198 [Elapsed: 12:01 < Remaining: 41:34, 19.04s/it]
+2026-12-06 08:42:55 - evalscope - INFO: Evaluating[gpqa_diamond]  35%| 69/198 [Elapsed: 13:01 < Remaining: 32:25, 15.08s/it]
+2026-12-06 08:43:55 - evalscope - INFO: Evaluating[gpqa_diamond]  38%| 75/198 [Elapsed: 14:01 < Remaining: 28:12, 13.76s/it]
+2026-12-06 08:44:56 - evalscope - INFO: Evaluating[gpqa_diamond]  41%| 82/198 [Elapsed: 15:02 < Remaining: 16:19,  8.44s/it]
+2026-12-06 08:45:56 - evalscope - INFO: Evaluating[gpqa_diamond]  43%| 85/198 [Elapsed: 16:02 < Remaining: 20:41, 10.98s/it]
+2026-12-06 08:46:56 - evalscope - INFO: Evaluating[gpqa_diamond]  46%| 92/198 [Elapsed: 17:02 < Remaining: 16:58,  9.60s/it]
+2026-12-06 08:47:57 - evalscope - INFO: Evaluating[gpqa_diamond]  50%| 99/198 [Elapsed: 18:03 < Remaining: 09:33,  5.80s/it]
+2026-12-06 08:48:57 - evalscope - INFO: Evaluating[gpqa_diamond]  52%| 102/198 [Elapsed: 19:03 < Remaining: 20:50, 13.03s/it]
+2026-12-06 08:49:57 - evalscope - INFO: Evaluating[gpqa_diamond]  53%| 104/198 [Elapsed: 20:03 < Remaining: 22:34, 14.41s/it]
+2026-12-06 08:50:57 - evalscope - INFO: Evaluating[gpqa_diamond]  56%| 110/198 [Elapsed: 21:03 < Remaining: 15:00, 10.23s/it]
+2026-12-06 08:51:57 - evalscope - INFO: Evaluating[gpqa_diamond]  58%| 115/198 [Elapsed: 22:03 < Remaining: 11:56,  8.63s/it]
+2026-12-06 08:52:57 - evalscope - INFO: Evaluating[gpqa_diamond]  60%| 118/198 [Elapsed: 23:04 < Remaining: 20:06, 15.08s/it]
+2026-12-06 08:53:58 - evalscope - INFO: Evaluating[gpqa_diamond]  62%| 123/198 [Elapsed: 24:04 < Remaining: 19:26, 15.56s/it]
+2026-12-06 08:54:58 - evalscope - INFO: Evaluating[gpqa_diamond]  64%| 126/198 [Elapsed: 25:04 < Remaining: 18:12, 15.17s/it]
+2026-12-06 08:55:59 - evalscope - INFO: Evaluating[gpqa_diamond]  65%| 129/198 [Elapsed: 26:05 < Remaining: 16:17, 14.17s/it]
+2026-12-06 08:56:59 - evalscope - INFO: Evaluating[gpqa_diamond]  67%| 133/198 [Elapsed: 27:05 < Remaining: 15:47, 14.58s/it]
+2026-12-06 08:57:59 - evalscope - INFO: Evaluating[gpqa_diamond]  68%| 135/198 [Elapsed: 28:05 < Remaining: 26:24, 25.15s/it]
+2026-12-06 08:58:59 - evalscope - INFO: Evaluating[gpqa_diamond]  72%| 142/198 [Elapsed: 29:06 < Remaining: 09:42, 10.39s/it]
+2026-12-06 09:00:00 - evalscope - INFO: Evaluating[gpqa_diamond]  75%| 149/198 [Elapsed: 30:06 < Remaining: 06:14,  7.64s/it]
+2026-12-06 09:01:00 - evalscope - INFO: Evaluating[gpqa_diamond]  78%| 155/198 [Elapsed: 31:06 < Remaining: 06:43,  9.38s/it]
+2026-12-06 09:02:00 - evalscope - INFO: Evaluating[gpqa_diamond]  78%| 155/198 [Elapsed: 32:06 < Remaining: 06:43,  9.38s/it]
+2026-12-06 09:03:00 - evalscope - INFO: Evaluating[gpqa_diamond]  80%| 159/198 [Elapsed: 33:06 < Remaining: 13:31, 20.81s/it]
+2026-12-06 09:04:00 - evalscope - INFO: Evaluating[gpqa_diamond]  83%| 165/198 [Elapsed: 34:06 < Remaining: 04:48,  8.76s/it]
+2026-12-06 09:05:00 - evalscope - INFO: Evaluating[gpqa_diamond]  87%| 173/198 [Elapsed: 35:06 < Remaining: 02:27,  5.91s/it]
+2026-12-06 09:06:00 - evalscope - INFO: Evaluating[gpqa_diamond]  89%| 177/198 [Elapsed: 36:06 < Remaining: 04:08, 11.85s/it]
+2026-12-06 09:07:00 - evalscope - INFO: Evaluating[gpqa_diamond]  91%| 180/198 [Elapsed: 37:06 < Remaining: 03:25, 11.44s/it]
+2026-12-06 09:08:01 - evalscope - INFO: Evaluating[gpqa_diamond]  91%| 181/198 [Elapsed: 38:07 < Remaining: 08:22, 29.58s/it]
+2026-12-06 09:09:01 - evalscope - INFO: Evaluating[gpqa_diamond]  91%| 181/198 [Elapsed: 39:07 < Remaining: 08:22, 29.58s/it]
+2026-12-06 09:10:01 - evalscope - INFO: Evaluating[gpqa_diamond]  92%| 183/198 [Elapsed: 40:07 < Remaining: 11:33, 46.24s/it]
+2026-12-06 09:11:01 - evalscope - INFO: Evaluating[gpqa_diamond]  92%| 183/198 [Elapsed: 41:07 < Remaining: 11:33, 46.24s/it]
+2026-12-06 09:12:01 - evalscope - INFO: Evaluating[gpqa_diamond]  93%| 185/198 [Elapsed: 42:07 < Remaining: 10:55, 50.42s/it]
+2026-12-06 09:13:01 - evalscope - INFO: Evaluating[gpqa_diamond]  94%| 186/198 [Elapsed: 43:07 < Remaining: 08:04, 40.39s/it]
+2026-12-06 09:14:01 - evalscope - INFO: Evaluating[gpqa_diamond]  94%| 186/198 [Elapsed: 44:07 < Remaining: 08:04, 40.39s/it]
+2026-12-06 09:15:01 - evalscope - INFO: Evaluating[gpqa_diamond]  94%| 186/198 [Elapsed: 45:07 < Remaining: 08:04, 40.39s/it]
+2026-12-06 09:16:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 188/198 [Elapsed: 46:07 < Remaining: 11:02, 66.23s/it]
+2026-12-06 09:17:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 188/198 [Elapsed: 47:07 < Remaining: 11:02, 66.23s/it]
+2026-12-06 09:18:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 189/198 [Elapsed: 48:07 < Remaining: 12:15, 81.77s/it]
+2026-12-06 09:19:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 189/198 [Elapsed: 49:07 < Remaining: 12:15, 81.77s/it]
+2026-12-06 09:20:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 189/198 [Elapsed: 50:08 < Remaining: 12:15, 81.77s/it]
+2026-12-06 09:21:01 - evalscope - INFO: Evaluating[gpqa_diamond]  95%| 189/198 [Elapsed: 51:08 < Remaining: 12:15, 81.77s/it]
+2026-12-06 09:22:01 - evalscope - INFO: Evaluating[gpqa_diamond]  96%| 190/198 [Elapsed: 52:08 < Remaining: 16:14, 121.75s/it]
+2026-12-06 09:23:01 - evalscope - INFO: Evaluating[gpqa_diamond]  96%| 191/198 [Elapsed: 53:08 < Remaining: 12:32, 107.43s/it]
+2026-12-06 09:24:02 - evalscope - INFO: Evaluating[gpqa_diamond]  97%| 192/198 [Elapsed: 54:08 < Remaining: 09:29, 94.92s/it]
+2026-12-06 09:25:02 - evalscope - INFO: Evaluating[gpqa_diamond]  97%| 192/198 [Elapsed: 55:08 < Remaining: 09:29, 94.92s/it]
+2026-12-06 09:26:02 - evalscope - INFO: Evaluating[gpqa_diamond]  97%| 193/198 [Elapsed: 56:08 < Remaining: 09:15, 111.16s/it]
+2026-12-06 09:27:02 - evalscope - INFO: Evaluating[gpqa_diamond]  97%| 193/198 [Elapsed: 57:08 < Remaining: 09:15, 111.16s/it]
+2026-12-06 09:28:02 - evalscope - INFO: Evaluating[gpqa_diamond]  98%| 194/198 [Elapsed: 58:08 < Remaining: 07:00, 105.12s/it]
+2026-12-06 09:29:02 - evalscope - INFO: Evaluating[gpqa_diamond]  98%| 194/198 [Elapsed: 59:08 < Remaining: 07:00, 105.12s/it]
+2026-12-06 09:30:02 - evalscope - INFO: Evaluating[gpqa_diamond]  98%| 195/198 [Elapsed: 1:00:08 < Remaining: 05:48, 116.19s/it]
+2026-12-06 09:31:02 - evalscope - INFO: Evaluating[gpqa_diamond]  98%| 195/198 [Elapsed: 1:01:08 < Remaining: 05:48, 116.19s/it]
+2026-12-06 09:32:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:02:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:33:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:03:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:34:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:04:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:35:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:05:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:36:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:06:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:37:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 196/198 [Elapsed: 1:07:08 < Remaining: 03:42, 111.34s/it]
+2026-12-06 09:38:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 197/198 [Elapsed: 1:08:08 < Remaining: 03:09, 189.56s/it]
+2026-12-06 09:39:02 - evalscope - INFO: Evaluating[gpqa_diamond]  99%| 197/198 [Elapsed: 1:09:08 < Remaining: 03:09, 189.56s/it]
+2026-12-06 09:39:14 - evalscope - INFO: Evaluating[gpqa_diamond] 100%| 198/198 [Elapsed: 1:09:20 < Remaining: 00:00, 159.81s/it]
+2026-12-06 09:39:14 - evalscope - INFO: gpqa_diamond: predictions complete, aggregating scores...
+2026-12-06 09:39:14 - evalscope - INFO: Aggregating scores for subset: default
+2026-12-06 09:39:14 - evalscope - INFO: Generating report...
+2026-12-06 09:39:14 - evalscope - INFO: 
+gpqa_diamond report table:
+┌──────────────┬──────────────┬────────────┬──────────┬───────┬───────────┬─────────┐
+│ Model        │ Dataset      │ Metric     │ Subset   │   Num │   Correct │ Score   │
+├──────────────┼──────────────┼────────────┼──────────┼───────┼───────────┼─────────┤
+│ Kimi-K3-W4A8 │ GPQA-Diamond │ Accuracy ↑ │ default  │   198 │       184 │ 92.9%   │
+└──────────────┴──────────────┴────────────┴──────────┴───────┴───────────┴─────────┘ 
+
+2026-12-06 09:39:14 - evalscope - INFO: Dump report to: /root/.cache/tests/output/main-20261206-0006-47540021218-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_kimi_k3_w4a8_32p_gpqa/20261206_082953/reports/Kimi-K3-W4A8/gpqa_diamond.json 
+
+2026-12-06 09:39:14 - evalscope - INFO: 
+gpqa_diamond perf table:
+Model         Dataset         Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt       Avg In    Avg Out
+------------  ------------  -----  ---------  ----------  ----------  -----------  --------  ---------
+Kimi-K3-W4A8  GPQA-Diamond    198  425.266 s  7781.3 ms   59.8 ms     16.92 tok/s       344       7196
+
+2026-12-06 09:39:14 - evalscope - INFO: Benchmark gpqa_diamond evaluation finished.
+2026-12-06 09:39:14 - evalscope - INFO: Running[eval] 100%| 1/1 [Elapsed: 1:09:20 < Remaining: 00:00, 4160.59s/benchmark]
+2026-12-06 09:39:14 - evalscope - INFO: Overall report table: 
+┌──────────────┬──────────────┬────────────┬──────────┬───────┬───────────┬─────────┐
+│ Model        │ Dataset      │ Metric     │ Subset   │   Num │   Correct │ Score   │
+├──────────────┼──────────────┼────────────┼──────────┼───────┼───────────┼─────────┤
+│ Kimi-K3-W4A8 │ GPQA-Diamond │ Accuracy ↑ │ default  │   198 │       184 │ 92.9%   │
+└──────────────┴──────────────┴────────────┴──────────┴───────┴───────────┴─────────┘ 
+
+2026-12-06 09:39:14 - evalscope - INFO: Overall perf table: 
+Model         Dataset         Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt       Avg In    Avg Out
+------------  ------------  -----  ---------  ----------  ----------  -----------  --------  ---------
+Kimi-K3-W4A8  GPQA-Diamond    198  425.266 s  7781.3 ms   59.8 ms     16.92 tok/s       344       7196 
+
+2026-12-06 09:39:14 - evalscope - INFO: HTML report generated: /root/.cache/tests/output/main-20261206-0006-47540021218-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_kimi_k3_w4a8_32p_gpqa/20261206_082953/reports/report.html
+2026-12-06 09:39:15 - evalscope - INFO: Finished evaluation for Kimi-K3-W4A8 on ['gpqa_diamond']
+2026-12-06 09:39:15 - evalscope - INFO: Output directory: /root/.cache/tests/output/main-20261206-0006-47540021218-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_kimi_k3_w4a8_32p_gpqa/20261206_082953
+
+# [collect_metrics] 文件原始修改时间: 2026-12-06 09:39:15
