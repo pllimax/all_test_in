@@ -1058,6 +1058,135 @@ def _web_base_to_repo(run_url):
     return ""
 
 
+# ============================================================
+# GitHub Actions 定时 runs 枚举兜底数据源
+# 当某天没有任何上传文件（采集/上传异常或 CI 未产出结果）时，通过 GitHub API
+# 枚举最近 workflow 的 schedule runs，生成占位日期上下文，复用后续 jobs /
+# suite 日志解析展示每个用例的执行状态（通过/失败/执行中/未执行）。
+# 下载 job 日志做 per-case 状态解析需要配置 GH_TOKEN / GITHUB_TOKEN。
+# ============================================================
+CI_RUNS_FALLBACK_ENABLED = os.environ.get("CI_RUNS_FALLBACK_ENABLED", "1") != "0"
+CI_RUNS_FALLBACK_DAYS = int(os.environ.get("CI_RUNS_FALLBACK_DAYS", "7") or "7")
+CI_RUNS_CACHE_TTL = 600       # 秒：runs 列表缓存时长
+CI_RUNS_RETRY_INTERVAL = 300  # 秒：抓取失败后的退避重试间隔
+CI_RUNS_API_TIMEOUT = 20      # 秒
+_ci_runs_cache = {}           # {(repo, workflow, branch): [{"id", "head_branch", "created_at"}, ...]}
+_ci_runs_cache_ts = {}
+_ci_runs_failed_ts = {}
+_ci_runs_lock = threading.RLock()
+
+
+def _github_api_headers():
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "sglang-dashboard",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = _github_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
+def _github_run_date_cst(created_at):
+    """GitHub run 的 UTC created_at 转北京时间 YYYYMMDD（CI 输出目录按北京时间按天命名）。"""
+    try:
+        s = str(created_at or "").strip().replace("Z", "+00:00")
+        dt = datetime.datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        cst = datetime.timezone(datetime.timedelta(hours=8))
+        return dt.astimezone(cst).strftime("%Y%m%d")
+    except Exception:
+        return ""
+
+
+def _fetch_workflow_schedule_runs(repo, workflow_file, branch="main", per_page=100):
+    """拉取指定 workflow 的 schedule 触发 runs（创建时间倒序），带缓存与失败退避。"""
+    key = (repo, workflow_file, branch)
+    now = time.time()
+    with _ci_runs_lock:
+        cached = _ci_runs_cache.get(key)
+        if cached is not None and now - _ci_runs_cache_ts.get(key, 0) < CI_RUNS_CACHE_TTL:
+            return cached
+        if now - _ci_runs_failed_ts.get(key, 0) < CI_RUNS_RETRY_INTERVAL:
+            return []
+    params = {"event": "schedule", "per_page": str(per_page)}
+    if branch:
+        params["branch"] = branch
+    url = (
+        f"https://api.github.com/repos/{repo}/actions/workflows/"
+        f"{urllib.parse.quote(workflow_file)}/runs?{urllib.parse.urlencode(params)}"
+    )
+    try:
+        req = urllib.request.Request(url, headers=_github_api_headers())
+        with urllib.request.urlopen(req, timeout=CI_RUNS_API_TIMEOUT) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        runs = []
+        for r in data.get("workflow_runs", []) or []:
+            rid = r.get("id")
+            if rid is None:
+                continue
+            runs.append({
+                "id": str(rid),
+                "head_branch": str(r.get("head_branch", "") or ""),
+                "created_at": str(r.get("created_at", "") or ""),
+            })
+        with _ci_runs_lock:
+            _ci_runs_cache[key] = runs
+            _ci_runs_cache_ts[key] = now
+            _ci_runs_failed_ts.pop(key, None)
+        return runs
+    except Exception as e:
+        with _ci_runs_lock:
+            _ci_runs_failed_ts[key] = now
+        print(f"[ci-runs] fetch failed for {repo}/{workflow_file}: {e}")
+        return []
+
+
+def collect_ci_fallback_contexts():
+    """枚举最近 CI schedule runs，返回 [{branch, date, run_id, run_workflow}, ...]。
+    仅作为上传数据兜底：调用方只为缺失或无 run_id 的 (branch, date) 补上下文。
+    """
+    if not CI_RUNS_FALLBACK_ENABLED:
+        return []
+    today = datetime.date.today()
+    days = max(int(CI_RUNS_FALLBACK_DAYS or 1), 1)
+    cutoff = (today - datetime.timedelta(days=days - 1)).strftime("%Y%m%d")
+    today_str = today.strftime("%Y%m%d")
+    contexts = {}
+    # nightly 优先，避免同日多 workflow 时兜底上下文被其它来源抢占
+    source_names = sorted(SOURCES.keys(), key=lambda s: (0 if s == "nightly" else 1, s))
+    for src_name in source_names:
+        src_cfg = SOURCES.get(src_name, {})
+        repo_url = src_cfg.get("repo_url", "")
+        yaml_path = src_cfg.get("yaml_config", "")
+        branch = str(src_cfg.get("branch", "") or "main").strip()
+        if not repo_url or not yaml_path:
+            continue
+        repo = _web_base_to_repo(_normalize_web_url(repo_url))
+        workflow_file = os.path.basename(yaml_path)
+        if not repo or not workflow_file:
+            continue
+        for run in _fetch_workflow_schedule_runs(repo, workflow_file, branch):
+            date = _github_run_date_cst(run.get("created_at"))
+            if not date or date < cutoff or date > today_str:
+                continue
+            run_branch = run.get("head_branch") or branch
+            run_id = run.get("id") or ""
+            if not run_branch or not run_id:
+                continue
+            key = (run_branch, date)
+            if key not in contexts:
+                contexts[key] = {
+                    "branch": run_branch,
+                    "date": date,
+                    "run_id": run_id,
+                    "run_workflow": src_name,
+                }
+    return list(contexts.values())
+
+
 def _fetch_run_jobs(repo, run_id):
     """调用 GitHub API 获取指定 run 的 jobs 列表，返回 {case_name: {job_id, name}}。
     调用失败（网络/限流/token 无效）时返回 None。
@@ -2448,7 +2577,7 @@ def collect_all_data(eval_data=None, accuracy_data=None):
     """
     results = []
     metrics_dir = get_metrics_dir()
-    if not os.path.isdir(metrics_dir):
+    if not os.path.isdir(metrics_dir) and not CI_RUNS_FALLBACK_ENABLED:
         return results
 
     # Get expected test cases from YAML configs (with source info)
@@ -2602,6 +2731,17 @@ def collect_all_data(eval_data=None, accuracy_data=None):
             rwf = r.get("run_workflow", "") or ""
             if rid:
                 run_context[(b, d)] = (rid, rwf)
+    # 上传数据缺失的日期兜底：枚举 GitHub schedule runs 生成 (branch, date, run_id) 上下文。
+    # 仅在当日无上传数据或上传数据未携带 run_id 时补充，不覆盖已有真实上传的 run 上下文。
+    for ctx in collect_ci_fallback_contexts():
+        b = ctx.get("branch", "")
+        d = ctx.get("date", "")
+        if not b or not d:
+            continue
+        branch_dates.setdefault(b, set()).add(d)
+        cur = run_context.get((b, d))
+        if not cur or not cur[0]:
+            run_context[(b, d)] = (ctx.get("run_id", ""), ctx.get("run_workflow", ""))
     if not branch_dates:
         # No data at all: use a placeholder pair so expected cases still render
         branch_dates = {"": {""}}
