@@ -798,6 +798,129 @@ def _get_repo_web_base_for_run(branch, source, run_workflow=""):
 JOB_FAIL_CONCLUSIONS = {"failure", "timed_out", "action_required", "cancelled"}
 
 
+# ============================================================
+# 用例执行结果持久化
+# 将 GitHub jobs / suite 日志解析得到的用例状态保存到本地 JSON 文件：
+# 服务重启或后台缓存被淘汰后，页面首次打开即可直接展示上次结果，
+# 无需等待重新抓取 jobs 与下载 suite 日志；后台线程仍会持续刷新最新状态。
+# ============================================================
+CASE_RESULT_CACHE_FILE = os.environ.get(
+    "CASE_RESULT_CACHE_FILE",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "ci_case_results.json"),
+)
+CASE_RESULT_FIELDS = ("job_url", "job_status", "job_conclusion", "func_status")
+_case_result_cache = {}
+_case_result_loaded = False
+_case_result_dirty = False
+_case_result_lock = threading.RLock()
+_case_result_io_lock = threading.Lock()
+
+
+def _case_result_key(item):
+    return "|".join(
+        str(item.get(k, "") or "")
+        for k in ("yaml_name", "date", "branch", "run_id", "image_norm")
+    )
+
+
+def _load_case_result_cache():
+    """从磁盘加载用例执行结果持久化缓存（单次）。"""
+    global _case_result_loaded
+    with _case_result_lock:
+        if _case_result_loaded:
+            return
+        _case_result_loaded = True
+    path = CASE_RESULT_CACHE_FILE
+    if not os.path.isfile(path):
+        return
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        records = data.get("results", data) if isinstance(data, dict) else None
+        if isinstance(records, dict):
+            with _case_result_lock:
+                for k, v in records.items():
+                    if isinstance(k, str) and isinstance(v, dict):
+                        rec = {
+                            f: v[f]
+                            for f in CASE_RESULT_FIELDS
+                            if v.get(f) not in (None, "")
+                        }
+                        if rec:
+                            _case_result_cache[k] = rec
+        print(f"[case-result] loaded {len(_case_result_cache)} records from {path}")
+    except Exception as e:
+        print(f"[case-result] load failed: {e}")
+
+
+def _save_case_result_cache():
+    """将持久化用例结果原子写回磁盘（仅在内容变化时调用）。"""
+    global _case_result_dirty
+    with _case_result_lock:
+        if not _case_result_dirty:
+            return
+        snapshot = dict(_case_result_cache)
+        _case_result_dirty = False
+    path = CASE_RESULT_CACHE_FILE
+    tmp = path + ".tmp"
+    payload = {"version": 1, "updated_at": time.time(), "results": snapshot}
+    with _case_result_io_lock:
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False)
+            os.replace(tmp, path)
+        except Exception as e:
+            with _case_result_lock:
+                _case_result_dirty = True
+            print(f"[case-result] save failed: {e}")
+
+
+def _apply_or_update_case_results(items):
+    """用持久化结果补齐缺失状态，并把本轮最新状态回写持久化缓存。"""
+    global _case_result_dirty
+    _load_case_result_cache()
+    changed = False
+    with _case_result_lock:
+        for item in items:
+            if not item.get("run_id"):
+                continue
+            key = _case_result_key(item)
+            rec = _case_result_cache.get(key)
+            if rec:
+                # 最新抓取结果优先；仅在缺失或占位行临时 no_job 时使用持久化值
+                fresh_job = item.get("job_status")
+                persisted_job = rec.get("job_status")
+                if persisted_job and (
+                    not fresh_job
+                    or (fresh_job == "no_job" and persisted_job != "no_job")
+                    or (fresh_job == "no_job" and rec.get("job_conclusion"))
+                ):
+                    item["job_status"] = persisted_job
+                    if rec.get("job_conclusion"):
+                        item["job_conclusion"] = rec["job_conclusion"]
+                    if rec.get("job_url"):
+                        item["job_url"] = rec["job_url"]
+                elif not item.get("job_url") and rec.get("job_url"):
+                    item["job_url"] = rec["job_url"]
+                if not item.get("func_status") and rec.get("func_status"):
+                    item["func_status"] = rec["func_status"]
+            new_rec = {
+                f: item[f]
+                for f in CASE_RESULT_FIELDS
+                if item.get(f) not in (None, "")
+            }
+            if new_rec and new_rec != rec:
+                _case_result_cache[key] = new_rec
+                changed = True
+            elif not new_rec and rec is not None:
+                _case_result_cache.pop(key, None)
+                changed = True
+        if changed:
+            _case_result_dirty = True
+    if changed:
+        _save_case_result_cache()
+
+
 def _attach_script_urls(items):
     """为每个数据条目附加 script_urls（用例脚本在 Git 平台的链接）与 run_url（GitHub Actions 运行链接）。"""
     script_urls = collect_script_urls()
@@ -1021,6 +1144,9 @@ def _attach_script_urls(items):
             item["job_url"] = f"{run_url}/job/{case_info['job_id']}"
             item["job_status"] = case_info.get("status", "")
             item["job_conclusion"] = case_info.get("conclusion", "")
+
+    # 持久化补齐/回写用例状态：避免页面首次打开或服务重启时等待后台抓取
+    _apply_or_update_case_results(items)
 
 
 # ============================================================
