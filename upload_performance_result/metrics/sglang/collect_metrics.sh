@@ -9,11 +9,13 @@
 #   命令行覆盖: ./collect_metrics.sh --src-base /custom/path --git-repo git@github.com:user/repo.git 20260716
 #   分支模式:   ./collect_metrics.sh --branch pllimax            (按 CI 目录名 {branch}-{date}-{run_id}-{attempt} 归类)
 #               多机用例完整日志默认不收集，需 COLLECT_LOGS=true 或 --collect-logs 显式开启
-# 从指定目录下各子目录中收集 bench_serving_metrics.txt（性能）与 eval_log.log（精度）文件。
+# 从指定目录下各子目录中收集性能指标文件（bench_serving_metrics.txt / server_traffic_metrics.txt）
+# 与 eval_log.log（精度）文件。
 
 # 新 CI 目录结构:
-#   SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/{suite}-{timestamp}/{tc_name}/bench_serving_metrics.txt
-#   SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/{suite}-{timestamp}/{tc_name}/[eval_ts]/logs/eval_log.log
+#   SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/{suite}[-{timestamp}]/{tc_name}/bench_serving_metrics.txt
+#   SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/{suite}[-{timestamp}]/{tc_name}/server_traffic_metrics.txt
+#   SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/{suite}[-{timestamp}]/{tc_name}/[eval_ts]/logs/eval_log.log
 # 同时兼容旧结构（按日期目录存放，{tc_name}-{timestamp}）。
 
 set -e
@@ -21,12 +23,16 @@ set -e
 # ============================================================
 # 配置项：优先使用环境变量，提供默认值
 # ============================================================
-SRC_BASE="${SRC_BASE:-/data/ascend-ci-share-pkking-sglang/tests/output}"
+# 源目录基础路径，支持冒号分隔的多根（新共享盘优先，旧共享盘兜底）：
+#   新根: /mnt/sfs-local/ascend-ci-share/tests/output（2026-12 起单节点结果落在此处）
+#   旧根: /data/ascend-ci-share-pkking-sglang/tests/output（多节点结果仍在此处）
+# 单路径配置（无冒号）保持原行为。
+SRC_BASE="${SRC_BASE:-/mnt/sfs-local/ascend-ci-share/tests/output:/data/ascend-ci-share-pkking-sglang/tests/output}"
 # 多机用例完整日志目录基础路径（与 output 目录结构对应）：
 #   output: SRC_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/{type}/...
 #   logs:   LOG_BASE/{branch}-{date}-{run_id}-{attempt}/{workflow}/test_npu_*/
 # 仅当指定 --branch 时拉取其中 test_npu_* 多机用例的完整日志
-LOG_BASE="${LOG_BASE:-/data/ascend-ci-share-pkking-sglang/tests/logs/log}"
+LOG_BASE="${LOG_BASE:-/mnt/sfs-local/ascend-ci-share/tests/logs/log:/data/ascend-ci-share-pkking-sglang/tests/logs/log}"
 # 是否拉取多机用例完整日志（仅 --branch 时生效）。
 # 20261016 起默认关闭：多机日志已占仓库容量 99%（>1GB），且 dashboard 不解析仓内 logs。
 # 如需临时拉取，可设 COLLECT_LOGS=true 或 --collect-logs 显式开启。
@@ -134,7 +140,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --help, -h            显示此帮助信息"
             echo ""
             echo "收集内容:"
-            echo "  1) 性能结果: bench_serving_metrics.txt（存为 {用例名}__{日期}.txt）"
+            echo "  1) 性能结果: bench_serving_metrics.txt / server_traffic_metrics.txt（存为 {用例名}__{日期}.txt）"
             echo "  2) 精度结果: eval_log.log（存为 {用例名}__{日期}.log，目录加 /eval）"
             echo "  3) 多机用例日志: 默认不收集（占仓库容量过大）；仅 --branch 模式下"
             echo "     通过 COLLECT_LOGS=true 或 --collect-logs 显式开启，从 LOG_BASE 拉取"
@@ -142,8 +148,8 @@ while [[ $# -gt 0 ]]; do
             echo "  兼容新旧 CI 目录结构（新结构含 suite/timestamp，旧结构按日期目录）"
             echo ""
             echo "环境变量:"
-            echo "  SRC_BASE              源目录基础路径"
-            echo "  LOG_BASE              多机用例日志源目录基础路径"
+            echo "  SRC_BASE              源目录基础路径（支持冒号分隔多根，新根优先、旧根兜底）"
+            echo "  LOG_BASE              多机用例日志源目录基础路径（支持冒号分隔多根）"
             echo "  GIT_REPO              Git仓库地址"
             echo "  GIT_TARGET_PATH       Git仓库中的目标路径"
             echo "  GIT_LOCAL_DIR         Git本地临时目录"
@@ -246,28 +252,53 @@ fi
 # 前缀匹配，如 --branch pllimax 可匹配 pllimax 下所有分支目录
 # 分支模式下排除仅以日期命名的旧结构目录（YYYYMMDD）
 # ============================================================
+# 多根路径拆分（冒号分隔，兼容单路径配置）
+SRC_BASE_LIST=()
+IFS=':' read -r -a _SRC_PARTS <<< "${SRC_BASE}" || true
+for _p in "${_SRC_PARTS[@]:-}"; do
+    [ -n "${_p}" ] && SRC_BASE_LIST+=("${_p}")
+done
+LOG_BASE_LIST=()
+IFS=':' read -r -a _LOG_PARTS <<< "${LOG_BASE}" || true
+for _p in "${_LOG_PARTS[@]:-}"; do
+    [ -n "${_p}" ] && LOG_BASE_LIST+=("${_p}")
+done
+
 if [ -n "${BRANCH:-}" ]; then
     SEARCH_ROOTS=()
-    for d in "${SRC_BASE}"/"${BRANCH}"*; do
-        if [ -d "$d" ]; then
-            base_name=$(basename "$d")
-            # 仅收集 CI 运行目录（如 {branch}-{date}-{run_id}-{attempt}），
-            # 跳过仅以日期为文件夹名的目录（旧结构按日期存放的结果）
-            if ! echo "${base_name}" | grep -qE '^[0-9]{8}$'; then
-                SEARCH_ROOTS+=("$d")
+    for root in "${SRC_BASE_LIST[@]}"; do
+        for d in "${root}"/"${BRANCH}"*; do
+            if [ -d "$d" ]; then
+                base_name=$(basename "$d")
+                # 仅收集 CI 运行目录（如 {branch}-{date}-{run_id}-{attempt}），
+                # 跳过仅以日期为文件夹名的目录（旧结构按日期存放的结果）
+                if ! echo "${base_name}" | grep -qE '^[0-9]{8}$'; then
+                    SEARCH_ROOTS+=("$d")
+                fi
             fi
-        fi
+        done
     done
     if [ ${#SEARCH_ROOTS[@]} -eq 0 ]; then
         # 退出码语义：0=成功 1=真实错误 2=分支暂无可收集任务目录（空采集）
         # cron 层（collect_metrics_cron.sh）对 rc=2 记警告不计失败，
         # 避免分支 CI 尚未运行时定时日志持续报错淹没真实失败。
-        echo "警告: 未找到匹配分支前缀 ${BRANCH} 的任务目录 (${SRC_BASE}/${BRANCH}*，且排除日期目录)，本次跳过"
+        echo "警告: 未找到匹配分支前缀 ${BRANCH} 的任务目录 (${SRC_BASE_LIST[*]}/${BRANCH}*，且排除日期目录)，本次跳过"
         exit 2
     fi
     echo "分支筛选: ${BRANCH} (前缀匹配, 排除日期目录) → 匹配 ${#SEARCH_ROOTS[@]} 个任务目录"
 else
-    SEARCH_ROOTS=("${SRC_BASE}")
+    SEARCH_ROOTS=()
+    for root in "${SRC_BASE_LIST[@]}"; do
+        if [ -d "${root}" ]; then
+            SEARCH_ROOTS+=("${root}")
+        else
+            echo "警告: 源目录不存在，已跳过: ${root}"
+        fi
+    done
+    if [ ${#SEARCH_ROOTS[@]} -eq 0 ]; then
+        echo "错误: 所有源目录均不存在: ${SRC_BASE}" >&2
+        exit 1
+    fi
 fi
 
 # ============================================================
@@ -352,6 +383,17 @@ _ensure_trailing_blank_line() {
     fi
 }
 
+# 剥离源根前缀（支持多根）：返回相对某个 SRC_BASE 根的路径；无匹配时原样返回。
+_rel_to_src_base() {
+    local p="$1" root
+    for root in "${SRC_BASE_LIST[@]}"; do
+        case "${p}" in
+            "${root}"/*) echo "${p#${root}/}"; return 0 ;;
+        esac
+    done
+    echo "${p}"
+}
+
 # workflow 白名单过滤：WF_FILTER 为空时恒通过。
 # 参数: $1=workflow 基础名（已去掉 --{image_label} 后缀）或完整文件路径（含 / 即按路径解析），
 #       也可将完整路径作为 $2 传入（$1 留空，兼容两种调用方式）。
@@ -362,8 +404,8 @@ _wf_allowed() {
     [ -n "${2:-}" ] && p="$2"
     case "${p}" in
         */*)
-            # 完整路径：剥 SRC_BASE 前缀 → 跳过 CI 目录段 → 取 workflow 段并去掉 --{image_label} 后缀
-            local rel="${p#${SRC_BASE}/}"
+            # 完整路径：剥源根前缀 → 跳过 CI 目录段 → 取 workflow 段并去掉 --{image_label} 后缀
+            local rel="$(_rel_to_src_base "${p}")"
             rel="${rel#*/}"    # 跳过 CI 目录段（{branch}-{date}-{run_id}-{attempt}）
             seg="${rel%%/*}"
             seg="${seg%%--*}"
@@ -402,7 +444,7 @@ _strip_ci_ts() {
 # 输出格式: "{ci_dir_name}|{wf_type}"
 _ci_top_level() {
     local file="$1"
-    local rel="${file#${SRC_BASE}/}"
+    local rel="$(_rel_to_src_base "${file}")"
     local ci_dir_name="${rel%%/*}"
     local tmp="${rel#*/}"
     local wf_type="${tmp%%/*}"
@@ -526,7 +568,7 @@ for CURRENT_DATE in "${DATES[@]}"; do
             echo "[OK] ${subdir_name_clean} (suite: ${suite_name}, 源目录日期: ${MARK_DATE}, 实际修改日期: $(_mtime_date "${mtime_epoch}"))"
         fi
         count=$((count + 1))
-    done < <(find "${SEARCH_ROOTS[@]}" -type f -name 'bench_serving_metrics.txt' -path '*/perf/*')
+    done < <(find "${SEARCH_ROOTS[@]}" -type f \( -name 'bench_serving_metrics.txt' -o -name 'server_traffic_metrics.txt' \) -path '*/perf/*')
 
     echo ""
     if [ -n "${BRANCH:-}" ]; then
@@ -681,9 +723,16 @@ if [ -n "${BRANCH:-}" ] && [ "${COLLECT_LOGS}" = true ]; then
     echo "========== 拉取多机用例完整日志 (test_npu_*) =========="
     for ci_root in "${SEARCH_ROOTS[@]}"; do
         ci_dir_name=$(basename "${ci_root}")
-        log_ci_dir="${LOG_BASE}/${ci_dir_name}"
-        if [ ! -d "${log_ci_dir}" ]; then
-            echo "[LOG] 跳过: 日志目录不存在 ${log_ci_dir}"
+        # 多根日志目录：按配置顺序取第一个存在的 {log_root}/{ci_dir_name}
+        log_ci_dir=""
+        for lb in "${LOG_BASE_LIST[@]}"; do
+            if [ -d "${lb}/${ci_dir_name}" ]; then
+                log_ci_dir="${lb}/${ci_dir_name}"
+                break
+            fi
+        done
+        if [ -z "${log_ci_dir}" ]; then
+            echo "[LOG] 跳过: 日志目录不存在（已尝试 ${LOG_BASE_LIST[*]}，均无 ${ci_dir_name}）"
             continue
         fi
         # 遍历该 CI 目录下的 workflow 目录
@@ -716,7 +765,7 @@ if [ -n "${BRANCH:-}" ] && [ "${COLLECT_LOGS}" = true ]; then
     if [ ${TOTAL_LOG_COUNT} -gt 0 ]; then
         echo "完成: 共拉取 ${TOTAL_LOG_COUNT} 个多机用例完整日志目录（按 ${SCRIPT_DIR}/{目录名}/{workflow}/logs/ 归类）"
     else
-        echo "未找到 test_npu_* 多机用例日志目录 (${LOG_BASE}/${BRANCH}*)"
+        echo "未找到 test_npu_* 多机用例日志目录 (${LOG_BASE_LIST[*]}/${BRANCH}*)"
     fi
 fi
 
