@@ -1,0 +1,182 @@
+memfabric_hybrid                   1.5.0.dev20261127
+sgl-deepseek-recipe                0.2.3
+sgl_kernel_npu                     2026.11.0.post4          1_refactor_2201_all_e329fded6f_tp_dd32e80d25
+sglang                             1.0.1.dev2281+g5cd87a12c                                              /sgl-workspace/sglang/python
+torch                              2.13.0+cpu
+torch_memory_saver                 0.0.8
+torch_npu                          2.13.0
+torchaudio                         2.11.0+cpu
+torchvision                        0.28.0+cpu
+CANN: 9.2.0
+transformers: 5.19.0
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+benchmark_args=TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=100, apply_chat_template=False, gsp_num_groups=3, gsp_system_prompt_len=28800, gsp_question_len=3199, gsp_output_len=1024, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/Eco-Tech/GLM-5.3-Flash-w8a8', served_model_name=None, tokenizer=None, num_prompts=1000, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=32, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=4, tokenize_prompt=False, gsp_prompts_per_group=32, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+Waiting up to 60s for http://172.22.3.95:6677/v1/models to become ready...
+Server ready in 0.0s.
+TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=100, apply_chat_template=False, gsp_num_groups=3, gsp_system_prompt_len=28800, gsp_question_len=3199, gsp_output_len=1024, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/Eco-Tech/GLM-5.3-Flash-w8a8', served_model_name=None, tokenizer=None, num_prompts=1000, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=32, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=4, tokenize_prompt=False, gsp_prompts_per_group=32, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+
+
+Loading cached generated input data from /root/.cache/sglang/benchmark/gen_shared_prefix_v2_100_3_32_28800_3199_1024_TokenizersBackend.pkl
+Starting warmup with 4 sequences...
+Warmup completed with 4 sequences. Starting main benchmark run...
+
+  0%|          | 0/96 [00:00<?, ?it/s]
+  1%|          | 1/96 [00:17<28:04, 17.74s/it]
+  2%|▏         | 2/96 [00:20<14:06,  9.01s/it]
+  3%|▎         | 3/96 [00:28<12:48,  8.26s/it]
+  4%|▍         | 4/96 [00:31<09:57,  6.49s/it]
+  5%|▌         | 5/96 [00:37<09:10,  6.05s/it]
+  6%|▋         | 6/96 [00:40<07:49,  5.22s/it]
+  7%|▋         | 7/96 [00:41<05:49,  3.92s/it]
+  8%|▊         | 8/96 [00:42<04:04,  2.77s/it]
+  9%|▉         | 9/96 [00:43<03:30,  2.42s/it]
+ 10%|█         | 10/96 [00:45<03:08,  2.19s/it]
+ 11%|█▏        | 11/96 [00:46<02:31,  1.78s/it]
+ 12%|█▎        | 12/96 [00:46<01:50,  1.32s/it]
+ 14%|█▎        | 13/96 [00:47<01:37,  1.18s/it]
+ 15%|█▍        | 14/96 [00:47<01:13,  1.11it/s]
+ 16%|█▌        | 15/96 [00:48<01:13,  1.10it/s]
+ 17%|█▋        | 16/96 [00:49<01:07,  1.19it/s]
+ 18%|█▊        | 17/96 [00:49<00:49,  1.58it/s]
+ 19%|█▉        | 18/96 [00:51<01:16,  1.02it/s]
+ 20%|█▉        | 19/96 [00:51<00:55,  1.39it/s]
+ 21%|██        | 20/96 [00:53<01:30,  1.19s/it]
+ 22%|██▏       | 21/96 [00:54<01:23,  1.11s/it]
+ 23%|██▎       | 22/96 [00:55<01:10,  1.05it/s]
+ 24%|██▍       | 23/96 [00:56<01:10,  1.04it/s]
+ 25%|██▌       | 24/96 [00:58<01:37,  1.35s/it]
+ 26%|██▌       | 25/96 [00:58<01:10,  1.01it/s]
+ 27%|██▋       | 26/96 [00:59<00:58,  1.20it/s]
+ 28%|██▊       | 27/96 [00:59<00:45,  1.53it/s]
+ 29%|██▉       | 28/96 [01:00<00:54,  1.24it/s]
+ 30%|███       | 29/96 [01:01<00:58,  1.15it/s]
+ 31%|███▏      | 30/96 [01:01<00:49,  1.33it/s]
+ 32%|███▏      | 31/96 [01:02<00:39,  1.66it/s]
+ 33%|███▎      | 32/96 [01:02<00:30,  2.12it/s]
+ 34%|███▍      | 33/96 [01:03<00:38,  1.64it/s]
+ 35%|███▌      | 34/96 [01:04<00:40,  1.55it/s]
+ 36%|███▋      | 35/96 [01:05<00:46,  1.30it/s]
+ 38%|███▊      | 36/96 [01:06<00:53,  1.13it/s]
+ 39%|███▊      | 37/96 [01:07<00:56,  1.05it/s]
+ 40%|███▉      | 38/96 [01:08<01:02,  1.09s/it]
+ 41%|████      | 39/96 [01:10<01:17,  1.36s/it]
+ 42%|████▏     | 40/96 [01:11<00:57,  1.02s/it]
+ 43%|████▎     | 41/96 [01:11<00:42,  1.30it/s]
+ 44%|████▍     | 42/96 [01:11<00:36,  1.47it/s]
+ 45%|████▍     | 43/96 [01:13<00:48,  1.09it/s]
+ 46%|████▌     | 44/96 [01:13<00:36,  1.43it/s]
+ 47%|████▋     | 45/96 [01:13<00:34,  1.47it/s]
+ 48%|████▊     | 46/96 [01:14<00:30,  1.63it/s]
+ 49%|████▉     | 47/96 [01:14<00:23,  2.07it/s]
+ 50%|█████     | 48/96 [01:14<00:19,  2.45it/s]
+ 51%|█████     | 49/96 [01:16<00:30,  1.53it/s]
+ 52%|█████▏    | 50/96 [01:16<00:26,  1.73it/s]
+ 53%|█████▎    | 51/96 [01:17<00:35,  1.28it/s]
+ 54%|█████▍    | 52/96 [01:19<00:48,  1.10s/it]
+ 55%|█████▌    | 53/96 [01:19<00:37,  1.14it/s]
+ 56%|█████▋    | 54/96 [01:21<00:40,  1.04it/s]
+ 57%|█████▋    | 55/96 [01:23<00:55,  1.35s/it]
+ 58%|█████▊    | 56/96 [01:23<00:39,  1.02it/s]
+ 59%|█████▉    | 57/96 [01:23<00:31,  1.26it/s]
+ 60%|██████    | 58/96 [01:23<00:22,  1.68it/s]
+ 61%|██████▏   | 59/96 [01:25<00:38,  1.03s/it]
+ 62%|██████▎   | 60/96 [01:26<00:30,  1.17it/s]
+ 64%|██████▎   | 61/96 [01:26<00:22,  1.57it/s]
+ 65%|██████▍   | 62/96 [01:26<00:19,  1.76it/s]
+ 66%|██████▌   | 63/96 [01:27<00:21,  1.51it/s]
+ 68%|██████▊   | 65/96 [01:28<00:16,  1.82it/s]
+ 69%|██████▉   | 66/96 [01:29<00:20,  1.43it/s]
+ 70%|██████▉   | 67/96 [01:31<00:28,  1.00it/s]
+ 71%|███████   | 68/96 [01:32<00:25,  1.11it/s]
+ 72%|███████▏  | 69/96 [01:32<00:19,  1.38it/s]
+ 73%|███████▎  | 70/96 [01:33<00:22,  1.14it/s]
+ 74%|███████▍  | 71/96 [01:35<00:31,  1.24s/it]
+ 75%|███████▌  | 72/96 [01:36<00:26,  1.10s/it]
+ 77%|███████▋  | 74/96 [01:37<00:14,  1.50it/s]
+ 78%|███████▊  | 75/96 [01:38<00:18,  1.11it/s]
+ 79%|███████▉  | 76/96 [01:39<00:17,  1.12it/s]
+ 80%|████████  | 77/96 [01:39<00:13,  1.43it/s]
+ 81%|████████▏ | 78/96 [01:42<00:20,  1.15s/it]
+ 82%|████████▏ | 79/96 [01:42<00:15,  1.08it/s]
+ 83%|████████▎ | 80/96 [01:43<00:14,  1.13it/s]
+ 84%|████████▍ | 81/96 [01:44<00:14,  1.05it/s]
+ 85%|████████▌ | 82/96 [01:44<00:11,  1.24it/s]
+ 86%|████████▋ | 83/96 [01:45<00:08,  1.50it/s]
+ 88%|████████▊ | 84/96 [01:46<00:10,  1.11it/s]
+ 89%|████████▊ | 85/96 [01:48<00:12,  1.09s/it]
+ 90%|████████▉ | 86/96 [01:48<00:09,  1.05it/s]
+ 91%|█████████ | 87/96 [01:49<00:07,  1.22it/s]
+ 92%|█████████▏| 88/96 [01:49<00:05,  1.48it/s]
+ 93%|█████████▎| 89/96 [01:49<00:04,  1.67it/s]
+ 94%|█████████▍| 90/96 [01:50<00:03,  1.52it/s]
+ 95%|█████████▍| 91/96 [01:51<00:03,  1.31it/s]
+ 96%|█████████▌| 92/96 [01:54<00:05,  1.27s/it]
+ 97%|█████████▋| 93/96 [01:55<00:03,  1.21s/it]
+ 98%|█████████▊| 94/96 [02:00<00:04,  2.28s/it]
+ 99%|█████████▉| 95/96 [02:00<00:01,  1.80s/it]
+100%|██████████| 96/96 [02:02<00:00,  1.80s/it]
+100%|██████████| 96/96 [02:02<00:00,  1.28s/it]
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 32        
+Successful requests:                     96        
+Benchmark duration (s):                  122.61    
+Total input tokens:                      3142265   
+Total input text tokens:                 3142265   
+Total generated tokens:                  98304     
+Total generated tokens (retokenized):    98215     
+Request throughput (req/s):              0.78      
+Input token throughput (tok/s):          25627.21  
+Output token throughput (tok/s):         801.73    
+Peak output token throughput (tok/s):    1399.00   
+Peak concurrent requests:                36        
+Total token throughput (tok/s):          26428.94  
+Concurrency:                             27.08     
+Accept length:                           4.57      
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   34591.70  
+Median E2E Latency (ms):                 29278.39  
+P90 E2E Latency (ms):                    55667.96  
+P95 E2E Latency (ms):                    60701.48  
+P99 E2E Latency (ms):                    63403.74  
+---------------Time to First Token----------------
+Mean TTFT (ms):                          21499.21  
+Median TTFT (ms):                        16717.00  
+P90 TTFT (ms):                           41437.45  
+P95 TTFT (ms):                           47099.70  
+P99 TTFT (ms):                           49861.00  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          12.80     
+Median TPOT (ms):                        12.24     
+P90 TPOT (ms):                           15.03     
+P95 TPOT (ms):                           17.23     
+P99 TPOT (ms):                           19.51     
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           12.83     
+Median ITL (ms):                         11.63     
+P90 ITL (ms):                            18.16     
+P95 ITL (ms):                            27.74     
+P99 ITL (ms):                            40.40     
+Max ITL (ms):                            192.68    
+----------------Cache Hit Details-----------------
+Total prompt tokens:                     4475579   
+Total cached tokens:                     3794432   
+  Device:                                1123840   
+  Host:                                  2624000   
+  Storage:                               46592     
+Cache hit rate:                          84.8%
+  Device:                                29.6%
+  Host:                                  69.2%
+  Storage:                               1.2%
+==================================================
+
+# [collect_metrics] 文件原始修改时间: 2026-12-16 08:53:00
+# [collect_metrics] 源目录日期: 20261216
+# [collect_metrics] CI运行目录: perf/test_npu_glm_5_3_flash_w8a8_1p1d_16p_mooncake
