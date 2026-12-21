@@ -2,6 +2,8 @@
 
 SGLang Ascend NPU 性能测试结果收集与可视化浏览项目。
 
+> 完整的系统架构、模块职责、数据流与服务器/采集机/CI 部署运维说明见 [ARCHITECTURE_AND_DEPLOYMENT.md](ARCHITECTURE_AND_DEPLOYMENT.md)。
+
 ## 1. 项目概览
 
 | 文件 | 作用 |
