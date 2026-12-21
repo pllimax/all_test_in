@@ -19,10 +19,15 @@
 # 1) CI 源目录（每台机器必须按实际路径修改）
 # ============================================================
 # 源目录基础路径（CI 输出目录，不含日期部分）
-SRC_BASE="/data/ascend-ci-share-pkking-sglang/tests/output"
+# 支持冒号分隔多根，按顺序全部扫描（新共享盘优先，旧共享盘兜底）：
+#   新根 /mnt/sfs-local/ascend-ci-share/tests/output        （2026-12 起单节点结果落在此处）
+#   旧根 /data/ascend-ci-share-pkking-sglang/tests/output   （多节点结果仍在此处）
+# 单路径配置（无冒号）保持原行为。
+SRC_BASE="/mnt/sfs-local/ascend-ci-share/tests/output:/data/ascend-ci-share-pkking-sglang/tests/output"
 
 # 多机用例日志基础路径（仅 --branch 且开启 COLLECT_LOGS 时才使用）
-LOG_BASE="/data/ascend-ci-share-pkking-sglang/tests/logs/log"
+# 同样支持冒号分隔多根，按顺序取第一个存在的 {log_root}/{CI 目录名}
+LOG_BASE="/mnt/sfs-local/ascend-ci-share/tests/logs/log:/data/ascend-ci-share-pkking-sglang/tests/logs/log"
 
 # workflow 白名单过滤：逗号分隔、前缀匹配（兼容 {workflow}--{image_label} 目录名）
 # 留空 = 不过滤，会把 Release_Branch_Cut 等非 nightly run 也一起收集
