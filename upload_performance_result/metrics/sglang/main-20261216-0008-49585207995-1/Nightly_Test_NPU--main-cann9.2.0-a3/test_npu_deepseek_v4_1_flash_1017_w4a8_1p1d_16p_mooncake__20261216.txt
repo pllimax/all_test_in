@@ -1,0 +1,131 @@
+memfabric_hybrid                   1.5.0.dev20261127
+sgl-deepseek-recipe                0.2.3
+sgl_kernel_npu                     2026.11.0.post4          1_refactor_2201_all_e329fded6f_tp_dd32e80d25
+sglang                             1.0.1.dev2281+g5cd87a12c                                              /sgl-workspace/sglang/python
+torch                              2.13.0+cpu
+torch_memory_saver                 0.0.8
+torch_npu                          2.13.0
+torchaudio                         2.11.0+cpu
+torchvision                        0.28.0+cpu
+CANN: 9.2.0
+transformers: 5.19.0
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.15/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+[transformers] You are using a model of type `deepseek_v41` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+benchmark_args=TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=16, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.71', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8', served_model_name=None, tokenizer=None, num_prompts=48, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+Waiting up to 60s for http://172.22.3.71:6677/v1/models to become ready...
+Server ready in 0.0s.
+TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=16, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.71', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8', served_model_name=None, tokenizer=None, num_prompts=48, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+
+
+WARNING It is recommended to use the `Chat` or `Instruct` model for benchmarking.
+Because when the tokenizer counts the output tokens, if there is gibberish, it might count incorrectly.
+
+
+Loading cached generated input data from /root/.cache/sglang/benchmark/gen_shared_prefix_v2_11_16_3_16056_327_32_TokenizersBackend.pkl
+Starting warmup with 2 sequences...
+Warmup completed with 2 sequences. Starting main benchmark run...
+
+  0%|          | 0/48 [00:00<?, ?it/s]
+  2%|▏         | 1/48 [00:03<03:00,  3.83s/it]
+  4%|▍         | 2/48 [00:08<03:05,  4.03s/it]
+  8%|▊         | 4/48 [00:08<01:11,  1.62s/it]
+ 10%|█         | 5/48 [00:10<01:15,  1.76s/it]
+ 12%|█▎        | 6/48 [00:11<01:04,  1.53s/it]
+ 15%|█▍        | 7/48 [00:16<01:42,  2.51s/it]
+ 17%|█▋        | 8/48 [00:16<01:15,  1.89s/it]
+ 19%|█▉        | 9/48 [00:18<01:15,  1.93s/it]
+ 21%|██        | 10/48 [00:19<01:01,  1.62s/it]
+ 23%|██▎       | 11/48 [00:24<01:35,  2.57s/it]
+ 25%|██▌       | 12/48 [00:24<01:08,  1.89s/it]
+ 27%|██▋       | 13/48 [00:26<01:07,  1.93s/it]
+ 33%|███▎      | 16/48 [00:27<00:29,  1.07it/s]
+ 35%|███▌      | 17/48 [00:28<00:33,  1.09s/it]
+ 38%|███▊      | 18/48 [00:31<00:43,  1.46s/it]
+ 40%|███▉      | 19/48 [00:33<00:47,  1.63s/it]
+ 42%|████▏     | 20/48 [00:33<00:35,  1.25s/it]
+ 44%|████▍     | 21/48 [00:34<00:27,  1.01s/it]
+ 46%|████▌     | 22/48 [00:34<00:19,  1.30it/s]
+ 48%|████▊     | 23/48 [00:34<00:17,  1.47it/s]
+ 50%|█████     | 24/48 [00:35<00:15,  1.58it/s]
+ 52%|█████▏    | 25/48 [00:35<00:11,  1.99it/s]
+ 56%|█████▋    | 27/48 [00:36<00:09,  2.22it/s]
+ 58%|█████▊    | 28/48 [00:36<00:10,  1.99it/s]
+ 65%|██████▍   | 31/48 [00:37<00:05,  3.02it/s]
+ 67%|██████▋   | 32/48 [00:38<00:06,  2.42it/s]
+ 69%|██████▉   | 33/48 [00:38<00:05,  2.61it/s]
+ 73%|███████▎  | 35/48 [00:38<00:03,  3.45it/s]
+ 75%|███████▌  | 36/48 [00:39<00:04,  2.88it/s]
+ 77%|███████▋  | 37/48 [00:39<00:03,  2.92it/s]
+ 81%|████████▏ | 39/48 [00:40<00:02,  3.25it/s]
+ 83%|████████▎ | 40/48 [00:40<00:02,  3.44it/s]
+ 85%|████████▌ | 41/48 [00:41<00:02,  2.36it/s]
+ 90%|████████▉ | 43/48 [00:41<00:01,  3.26it/s]
+ 94%|█████████▍| 45/48 [00:42<00:01,  2.79it/s]
+ 96%|█████████▌| 46/48 [00:42<00:00,  2.55it/s]
+ 98%|█████████▊| 47/48 [00:43<00:00,  3.00it/s]
+100%|██████████| 48/48 [00:43<00:00,  3.51it/s]
+100%|██████████| 48/48 [00:43<00:00,  1.11it/s]
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 4         
+Successful requests:                     48        
+Benchmark duration (s):                  43.30     
+Total input tokens:                      804510    
+Total input text tokens:                 804510    
+Total generated tokens:                  1536      
+Total generated tokens (retokenized):    1535      
+Request throughput (req/s):              1.11      
+Input token throughput (tok/s):          18579.17  
+Output token throughput (tok/s):         35.47     
+Peak output token throughput (tok/s):    115.00    
+Peak concurrent requests:                8         
+Total token throughput (tok/s):          18614.64  
+Concurrency:                             3.96      
+Accept length:                           2.48      
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   3572.40   
+Median E2E Latency (ms):                 1611.50   
+P90 E2E Latency (ms):                    8137.64   
+P95 E2E Latency (ms):                    8214.56   
+P99 E2E Latency (ms):                    8307.39   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3009.67   
+Median TTFT (ms):                        1109.09   
+P90 TTFT (ms):                           7573.40   
+P95 TTFT (ms):                           7656.09   
+P99 TTFT (ms):                           7692.21   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          18.15     
+Median TPOT (ms):                        17.94     
+P90 TPOT (ms):                           22.59     
+P95 TPOT (ms):                           23.52     
+P99 TPOT (ms):                           24.35     
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           18.78     
+Median ITL (ms):                         12.02     
+P90 ITL (ms):                            45.49     
+P95 ITL (ms):                            46.41     
+P99 ITL (ms):                            47.10     
+Max ITL (ms):                            98.48     
+----------------Cache Hit Details-----------------
+Total prompt tokens:                     804510    
+Total cached tokens:                     541056    
+  Device:                                49152     
+  Host:                                  16384     
+  Storage:                               475520    
+Cache hit rate:                          67.3%
+  Device:                                9.1%
+  Host:                                  3.0%
+  Storage:                               87.9%
+==================================================
+
+# [collect_metrics] 文件原始修改时间: 2026-12-16 09:14:07
+# [collect_metrics] 源目录日期: 20261216
+# [collect_metrics] CI运行目录: perf/test_npu_deepseek_v4_1_flash_1017_w4a8_1p1d_16p_mooncake

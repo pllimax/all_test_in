@@ -1,0 +1,151 @@
+memfabric_hybrid                   1.5.0.dev20261214
+sgl-deepseek-recipe                0.2.3
+sgl_kernel_npu                     2026.11.0.post4         1_refactor_2201_all_317aa6dbd9_tp_37f5914c4a
+sglang                             1.0.2.dev486+gad1c22dcf                                              /sgl-workspace/sglang/python
+torch                              2.13.0+cpu
+torch_memory_saver                 0.0.8
+torch_npu                          2.13.0
+torchaudio                         2.11.0+cpu
+torchvision                        0.28.0+cpu
+CANN: 9.2.0
+transformers: 5.19.0
+benchmark_args=TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=12, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/sgl-npu/Kimi-K3-W4A8', served_model_name=None, tokenizer=None, num_prompts=36, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+Waiting up to 60s for http://172.22.3.95:6677/v1/models to become ready...
+Server ready in 0.0s.
+TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=12, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/sgl-npu/Kimi-K3-W4A8', served_model_name=None, tokenizer=None, num_prompts=36, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+
+
+WARNING It is recommended to use the `Chat` or `Instruct` model for benchmarking.
+Because when the tokenizer counts the output tokens, if there is gibberish, it might count incorrectly.
+
+
+Loading cached generated input data from /root/.cache/sglang/benchmark/gen_shared_prefix_v2_11_12_3_16056_327_32_TikTokenTokenizer.pkl
+Starting warmup with 2 sequences...
+Warmup completed with 2 sequences. Starting main benchmark run...
+
+  0%|          | 0/36 [00:00<?, ?it/s]
+  3%|▎         | 1/36 [00:03<01:53,  3.24s/it]
+  8%|▊         | 3/36 [00:04<00:43,  1.33s/it]
+ 14%|█▍        | 5/36 [00:05<00:28,  1.09it/s]
+ 17%|█▋        | 6/36 [00:06<00:24,  1.23it/s]
+ 19%|█▉        | 7/36 [00:06<00:23,  1.24it/s]
+ 25%|██▌       | 9/36 [00:07<00:17,  1.50it/s]
+ 28%|██▊       | 10/36 [00:08<00:16,  1.56it/s]
+ 31%|███       | 11/36 [00:09<00:16,  1.50it/s]
+ 33%|███▎      | 12/36 [00:09<00:12,  1.91it/s]
+ 36%|███▌      | 13/36 [00:10<00:14,  1.59it/s]
+ 39%|███▉      | 14/36 [00:11<00:14,  1.48it/s]
+ 44%|████▍     | 16/36 [00:11<00:10,  1.91it/s]
+ 47%|████▋     | 17/36 [00:12<00:11,  1.65it/s]
+ 50%|█████     | 18/36 [00:13<00:12,  1.50it/s]
+ 56%|█████▌    | 20/36 [00:14<00:08,  1.93it/s]
+ 58%|█████▊    | 21/36 [00:14<00:08,  1.69it/s]
+ 61%|██████    | 22/36 [00:15<00:09,  1.44it/s]
+ 64%|██████▍   | 23/36 [00:16<00:08,  1.50it/s]
+ 67%|██████▋   | 24/36 [00:17<00:07,  1.50it/s]
+ 69%|██████▉   | 25/36 [00:17<00:07,  1.51it/s]
+ 72%|███████▏  | 26/36 [00:18<00:06,  1.49it/s]
+ 75%|███████▌  | 27/36 [00:19<00:05,  1.54it/s]
+ 81%|████████  | 29/36 [00:20<00:04,  1.72it/s]
+ 83%|████████▎ | 30/36 [00:20<00:03,  1.58it/s]
+ 86%|████████▌ | 31/36 [00:21<00:03,  1.59it/s]
+ 89%|████████▉ | 32/36 [00:22<00:02,  1.57it/s]
+ 92%|█████████▏| 33/36 [00:22<00:01,  1.58it/s]
+ 94%|█████████▍| 34/36 [00:23<00:01,  1.71it/s]
+ 97%|█████████▋| 35/36 [00:23<00:00,  1.63it/s]
+100%|██████████| 36/36 [00:24<00:00,  1.73it/s]
+100%|██████████| 36/36 [00:24<00:00,  1.47it/s]
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+Calling super().encode with {'add_special_tokens': False}
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 4         
+Successful requests:                     36        
+Benchmark duration (s):                  24.46     
+Total input tokens:                      603157    
+Total input text tokens:                 603157    
+Total generated tokens:                  1152      
+Total generated tokens (retokenized):    1182      
+Request throughput (req/s):              1.47      
+Input token throughput (tok/s):          24658.19  
+Output token throughput (tok/s):         47.10     
+Peak output token throughput (tok/s):    68.13     
+Peak concurrent requests:                7         
+Total token throughput (tok/s):          24705.28  
+Concurrency:                             3.83      
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   2599.63   
+Median E2E Latency (ms):                 2376.32   
+P90 E2E Latency (ms):                    3151.47   
+P95 E2E Latency (ms):                    3590.10   
+P99 E2E Latency (ms):                    4571.96   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1159.73   
+Median TTFT (ms):                        999.43    
+P90 TTFT (ms):                           1535.51   
+P95 TTFT (ms):                           1991.26   
+P99 TTFT (ms):                           3102.73   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          46.45     
+Median TPOT (ms):                        45.86     
+P90 TPOT (ms):                           48.54     
+P95 TPOT (ms):                           50.99     
+P99 TPOT (ms):                           57.33     
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           48.00     
+Median ITL (ms):                         47.99     
+P90 ITL (ms):                            50.69     
+P95 ITL (ms):                            53.18     
+P99 ITL (ms):                            67.84     
+Max ITL (ms):                            514.42    
+----------------Cache Hit Details-----------------
+Total prompt tokens:                     603157    
+Total cached tokens:                     49408     
+  Device:                                16384     
+  Host:                                  0         
+  Storage:                               33024     
+Cache hit rate:                          8.2%
+  Device:                                33.2%
+  Host:                                  0.0%
+  Storage:                               66.8%
+==================================================
+
+# [collect_metrics] 文件原始修改时间: 2026-12-22 07:48:47
+# [collect_metrics] 源目录日期: 20261222
+# [collect_metrics] CI运行目录: perf/test_npu_kimi_k3_1p1d_mooncake_dummy
