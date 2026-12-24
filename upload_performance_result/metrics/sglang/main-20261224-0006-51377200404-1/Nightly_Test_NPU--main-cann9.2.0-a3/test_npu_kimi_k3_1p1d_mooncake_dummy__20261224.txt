@@ -1,0 +1,50 @@
+memfabric_hybrid                   1.5.0.dev20261214
+sgl-deepseek-recipe                0.2.3
+sgl_kernel_npu                     2026.11.0.post4         1_refactor_2201_all_317aa6dbd9_tp_37f5914c4a
+sglang                             1.0.2.dev707+g7a3c46d45                                              /sgl-workspace/sglang/python
+torch                              2.13.0+cpu
+torch_memory_saver                 0.0.8
+torch_npu                          2.13.0
+torchaudio                         2.11.0+cpu
+torchvision                        0.28.0+cpu
+CANN: 9.2.0
+transformers: 5.19.0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/sglang/python/sglang/benchmark/server_traffic.py", line 919, in <module>
+    cli_main()
+  File "/root/sglang/python/sglang/benchmark/server_traffic.py", line 915, in cli_main
+    run_benchmark(parse_cli_args())
+  File "/root/sglang/python/sglang/benchmark/server_traffic.py", line 875, in run_benchmark
+    return asyncio.run(
+           ^^^^^^^^^^^^
+  File "/usr/local/python3.12.15/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.15/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.15/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/sglang/python/sglang/benchmark/server_traffic.py", line 335, in benchmark
+    raise ValueError(
+ValueError: Warmup failed - Please make sure benchmark arguments are correctly specified. Error: Service Unavailable: {"error":{"type":"server_error","code":"no_decode_workers_available","message":"no decode workers available for the requested model"}}
+benchmark_args=TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=12, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/sgl-npu/Kimi-K3-W4A8', served_model_name=None, tokenizer=None, num_prompts=36, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+Waiting up to 60s for http://172.22.3.95:6677/v1/models to become ready...
+Server ready in 0.0s.
+TrafficArgs(base_url=None, backend='sglang', dataset_name='generated-shared-prefix', dataset_path='', seed=11, apply_chat_template=False, gsp_num_groups=12, gsp_system_prompt_len=16056, gsp_question_len=327, gsp_output_len=32, return_logprob=False, disable_ignore_eos=False, temperature=0.0, fake_prefill=False, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, profile=False, profile_activities=['CPU', 'GPU'], profile_start_step=None, profile_steps=None, profile_by_stage=False, profile_output_dir=None, profile_prefix=None, host='172.22.3.95', port=6677, ready_check_timeout_sec=60, dataset_offset=0, agentic_max_turns=None, speed_bench_category=None, speed_bench_output_len=512, model='/root/.cache/modelscope/hub/models/sgl-npu/Kimi-K3-W4A8', served_model_name=None, tokenizer=None, num_prompts=36, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=1024, random_output_len=1024, random_range_ratio=0.0, image_count=1, image_resolution='1080p', random_image_count=False, image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=4, output_file=None, output_details=False, goodput=None, print_requests=False, disable_tqdm=False, disable_stream=False, top_logprobs_num=0, token_ids_logprob=None, logprob_start_len=-1, return_routed_experts=False, cache_report=True, top_p=1.0, extra_request_body=None, admin_api_key=None, plot_throughput=False, steady_state_concurrency_ratio=None, profile_num_steps=None, profile_stages=None, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=False, flush_cache_timeout=60.0, warmup_requests=2, tokenize_prompt=False, gsp_prompts_per_group=3, gsp_range_ratio=1.0, gsp_fast_prepare=False, gsp_send_routing_key=False, gsp_num_turns=1, gsp_ordered=False, gsp_group_distribution='uniform', gsp_zipf_alpha=None, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None, header=None, rust_client=False, rust_worker_threads=None)
+
+
+WARNING It is recommended to use the `Chat` or `Instruct` model for benchmarking.
+Because when the tokenizer counts the output tokens, if there is gibberish, it might count incorrectly.
+
+
+Loading cached generated input data from /root/.cache/sglang/benchmark/gen_shared_prefix_v2_11_12_3_16056_327_32_TikTokenTokenizer.pkl
+Starting warmup with 2 sequences...
+[ERROR] 2026-12-24-08:59:28 (PID:517, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+# [collect_metrics] 文件原始修改时间: 2026-12-24 08:59:30
+# [collect_metrics] 源目录日期: 20261224
+# [collect_metrics] CI运行目录: perf/test_npu_kimi_k3_1p1d_mooncake_dummy
