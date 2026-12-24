@@ -1,0 +1,131 @@
+2026-12-25 02:21:40 - evalscope - INFO: Running with native backend
+2026-12-25 02:21:40 - evalscope - INFO: Dump task config to /root/.cache/tests/output/main-20261225-0006-51621171189-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa/20261225_022140/configs/task_config.yaml
+2026-12-25 02:21:40 - evalscope - INFO: {
+    "model_id": "DeepSeek-V4-Pro-0813-w4a8",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "gsm8k"
+    ],
+    "dataset_args": {},
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 200,
+    "eval_batch_size": 64,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/root/.cache/tests/output/main-20261225-0006-51621171189-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa/20261225_022140",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://172.22.3.95:6677/v1/chat/completions",
+    "api_key": "**********",
+    "timeout": 60000.0,
+    "stream": true,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.16.0",
+    "model": "DeepSeek-V4-Pro-0813-w4a8",
+    "generation_config": {
+        "timeout": 60000.0,
+        "batch_size": 64,
+        "stream": true,
+        "max_tokens": 125000,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "n": 1,
+        "extra_body": {
+            "chat_template_kwargs": {
+                "thinking": true,
+                "reasoning_effort": "high"
+            }
+        }
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}
+2026-12-25 02:21:40 - evalscope - INFO: Start loading benchmark dataset: gsm8k
+2026-12-25 02:21:40 - evalscope - WARNING: gsm8k: 200 samples to evaluate (1 subset, --limit=200 per subset). Remove `--limit` for a formal evaluation.
+2026-12-25 02:21:40 - evalscope - INFO: Subsets of gsm8k: ['main']
+2026-12-25 02:21:40 - evalscope - INFO: Loading model for prediction...
+2026-12-25 02:21:40 - evalscope - INFO: Creating model DeepSeek-V4-Pro-0813-w4a8 with eval_type=openai_api base_url=http://172.22.3.95:6677/v1/chat/completions, config={'timeout': 60000.0, 'retries': 5, 'retry_interval': 10, 'batch_size': 64, 'stream': True, 'max_tokens': 125000, 'top_p': 1.0, 'temperature': 1.0, 'n': 1, 'anthropic_cache_strategy': 'evaluation', 'extra_body': {'chat_template_kwargs': {'thinking': True, 'reasoning_effort': 'high'}}}, model_args={}
+2026-12-25 02:21:40 - evalscope - INFO: Model loaded successfully.
+2026-12-25 02:22:40 - evalscope - INFO: Evaluating[gsm8k]  22%| 43/200 [Elapsed: 01:00 < Remaining: 03:18,  1.26s/it]
+2026-12-25 02:23:40 - evalscope - INFO: Evaluating[gsm8k]  40%| 79/200 [Elapsed: 02:00 < Remaining: 05:33,  2.76s/it]
+2026-12-25 02:24:41 - evalscope - INFO: Evaluating[gsm8k]  60%| 119/200 [Elapsed: 03:00 < Remaining: 01:29,  1.10s/it]
+2026-12-25 02:25:41 - evalscope - INFO: Evaluating[gsm8k]  77%| 154/200 [Elapsed: 04:00 < Remaining: 01:45,  2.29s/it]
+2026-12-25 02:26:41 - evalscope - INFO: Evaluating[gsm8k]  86%| 173/200 [Elapsed: 05:01 < Remaining: 02:45,  6.13s/it]
+2026-12-25 02:27:41 - evalscope - INFO: Evaluating[gsm8k]  95%| 190/200 [Elapsed: 06:01 < Remaining: 00:24,  2.47s/it]
+2026-12-25 02:28:41 - evalscope - INFO: Evaluating[gsm8k]  98%| 195/200 [Elapsed: 07:01 < Remaining: 00:23,  4.80s/it]
+2026-12-25 02:29:41 - evalscope - INFO: Evaluating[gsm8k]  98%| 196/200 [Elapsed: 08:01 < Remaining: 02:08, 32.17s/it]
+2026-12-25 02:30:41 - evalscope - INFO: Evaluating[gsm8k] 100%| 199/200 [Elapsed: 09:01 < Remaining: 00:18, 18.68s/it]
+2026-12-25 02:31:17 - evalscope - INFO: Evaluating[gsm8k] 100%| 200/200 [Elapsed: 09:36 < Remaining: 00:00, 30.60s/it]
+2026-12-25 02:31:17 - evalscope - INFO: gsm8k: predictions complete, aggregating scores...
+2026-12-25 02:31:17 - evalscope - INFO: Aggregating scores for subset: main
+2026-12-25 02:31:17 - evalscope - INFO: Generating report...
+2026-12-25 02:31:17 - evalscope - INFO: 
+gsm8k report table:
+┌───────────────────────────┬───────────┬────────────┬──────────┬───────┬───────────┬─────────┐
+│ Model                     │ Dataset   │ Metric     │ Subset   │   Num │   Correct │ Score   │
+├───────────────────────────┼───────────┼────────────┼──────────┼───────┼───────────┼─────────┤
+│ DeepSeek-V4-Pro-0813-w4a8 │ GSM8K     │ Accuracy ↑ │ main     │   200 │       195 │ 97.5%   │
+└───────────────────────────┴───────────┴────────────┴──────────┴───────┴───────────┴─────────┘ 
+
+2026-12-25 02:31:17 - evalscope - INFO: Dump report to: /root/.cache/tests/output/main-20261225-0006-51621171189-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa/20261225_022140/reports/DeepSeek-V4-Pro-0813-w4a8/gsm8k.json 
+
+2026-12-25 02:31:17 - evalscope - INFO: 
+gsm8k perf table:
+Model                      Dataset      Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt      Avg In    Avg Out
+-------------------------  ---------  -----  ---------  ----------  ----------  ----------  --------  ---------
+DeepSeek-V4-Pro-0813-w4a8  GSM8K        200  95.219 s   81170.8 ms  24.5 ms     5.58 tok/s       662        531
+
+2026-12-25 02:31:17 - evalscope - INFO: Benchmark gsm8k evaluation finished.
+2026-12-25 02:31:17 - evalscope - INFO: Running[eval] 100%| 1/1 [Elapsed: 09:36 < Remaining: 00:00, 576.91s/benchmark]
+2026-12-25 02:31:17 - evalscope - INFO: Overall report table: 
+┌───────────────────────────┬───────────┬────────────┬──────────┬───────┬───────────┬─────────┐
+│ Model                     │ Dataset   │ Metric     │ Subset   │   Num │   Correct │ Score   │
+├───────────────────────────┼───────────┼────────────┼──────────┼───────┼───────────┼─────────┤
+│ DeepSeek-V4-Pro-0813-w4a8 │ GSM8K     │ Accuracy ↑ │ main     │   200 │       195 │ 97.5%   │
+└───────────────────────────┴───────────┴────────────┴──────────┴───────┴───────────┴─────────┘ 
+
+2026-12-25 02:31:17 - evalscope - INFO: Overall perf table: 
+Model                      Dataset      Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt      Avg In    Avg Out
+-------------------------  ---------  -----  ---------  ----------  ----------  ----------  --------  ---------
+DeepSeek-V4-Pro-0813-w4a8  GSM8K        200  95.219 s   81170.8 ms  24.5 ms     5.58 tok/s       662        531 
+
+2026-12-25 02:31:18 - evalscope - INFO: HTML report generated: /root/.cache/tests/output/main-20261225-0006-51621171189-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa/20261225_022140/reports/report.html
+2026-12-25 02:31:18 - evalscope - INFO: Finished evaluation for DeepSeek-V4-Pro-0813-w4a8 on ['gsm8k']
+2026-12-25 02:31:18 - evalscope - INFO: Output directory: /root/.cache/tests/output/main-20261225-0006-51621171189-1/Nightly_Test_NPU--main-cann9.2.0-a3/accuracy/test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa/20261225_022140
+
+# [collect_metrics] 文件原始修改时间: 2026-12-25 02:31:18
