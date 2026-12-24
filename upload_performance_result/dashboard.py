@@ -986,6 +986,12 @@ def _attach_script_urls(items):
                             # 本用例的 job 形如 "suite (case, ...)"，一个 job 对应一个
                             # 用例，可安全采用（单镜像 run，无跨镜像误归因风险）
                             ph_job = _match_matrix_suite_job(base, jobs_for_run, ph_suite)
+                    if ph_job is None:
+                        # suite 映射滞后或 suite 改名兜底（如 multi-node-poc-accuracy-odd-day/
+                        # even-day、multi-node-poc-hicache 未登记在 suite 映射中）：
+                        # 按用例名在 matrix job 中定位。下方仍只采纳失败结论，
+                        # 不会把未执行的镜像行误显示为通过。
+                        ph_job = _match_matrix_job_by_case(base, jobs_for_run)
                 if (
                     ph_job
                     and str(ph_job.get("status", "")).lower() == "completed"
@@ -1236,7 +1242,9 @@ def _fetch_workflow_schedule_runs(repo, workflow_file, branch="main", per_page=1
         if cached is not None and now - _ci_runs_cache_ts.get(key, 0) < CI_RUNS_CACHE_TTL:
             return cached
         if now - _ci_runs_failed_ts.get(key, 0) < CI_RUNS_RETRY_INTERVAL:
-            return []
+            # 退避期内沿用上次成功的 runs 列表：返回空列表会让无上传数据的日期
+            # （如整天 CI 失败、未产出任何指标文件）整日从看板消失
+            return list(cached or [])
     params = {"event": "schedule", "per_page": str(per_page)}
     if branch:
         params["branch"] = branch
@@ -1266,8 +1274,10 @@ def _fetch_workflow_schedule_runs(repo, workflow_file, branch="main", per_page=1
     except Exception as e:
         with _ci_runs_lock:
             _ci_runs_failed_ts[key] = now
+            stale = _ci_runs_cache.get(key)
         print(f"[ci-runs] fetch failed for {repo}/{workflow_file}: {e}")
-        return []
+        # 抓取失败时沿用上次成功的 runs 列表（stale-while-error），避免看板整日消失
+        return list(stale or [])
 
 
 def collect_ci_fallback_contexts():
@@ -3659,6 +3669,20 @@ def _match_matrix_suite_job(case_base, jobs, suite):
     for info in jobs.values():
         name = str(info.get("name", "") or "")
         if not name.startswith(prefix):
+            continue
+        if case_base in _extract_case_names(name):
+            return info
+    return None
+
+
+def _match_matrix_job_by_case(case_base, jobs):
+    """在 matrix job（job 名形如 "suite (case, ...)"）中按用例名定位 job，
+    不限定 suite 前缀；未命中返回 None。"""
+    if not jobs or not case_base:
+        return None
+    for info in jobs.values():
+        name = str(info.get("name", "") or "")
+        if " (" not in name:
             continue
         if case_base in _extract_case_names(name):
             return info
